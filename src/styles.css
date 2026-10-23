@@ -299,14 +299,37 @@ h2 {
   background: var(--blue);
   flex-shrink: 0;
 }
-.fret-select {
+.neck-length {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.fret-select label {
+.neck-length > span {
   color: var(--muted);
   font-size: 11px;
+  white-space: nowrap;
+}
+.neck-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #cfd8e2;
+  background: #f9fbfd;
+  border-radius: 7px;
+  padding: 9px 12px;
+  min-height: 40px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.neck-toggle:hover {
+  background: white;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.neck-toggle svg {
+  flex-shrink: 0;
 }
 .scale-formula {
   display: flex;
@@ -587,7 +610,7 @@ footer b {
   .neck-surface {
     padding: 16px 12px;
   }
-  .fret-select label {
+  .neck-length > span {
     display: none;
   }
 }
@@ -706,9 +729,13 @@ footer b {
   .scale-heading {
     gap: 8px;
   }
-  .fret-select select {
+  .neck-toggle {
     font-size: 10px;
-    max-width: 87px;
+    padding: 8px;
+    gap: 5px;
+  }
+  .scale-heading {
+    flex-wrap: wrap;
   }
   .scale-formula {
     gap: 5px;

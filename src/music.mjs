@@ -146,8 +146,6 @@ export function readSettings(search = "") {
     mode: ["note", "pentatonic", "scale"].includes(params.get("mode"))
       ? params.get("mode")
       : "pentatonic",
-    frets: [12, 22, 24].includes(Number(params.get("frets")))
-      ? Number(params.get("frets"))
-      : 24,
+    frets: [22, 24].includes(Number(params.get("frets"))) ? 24 : 14,
   };
 }

@@ -39,7 +39,7 @@ test("full scales use correct diatonic spelling", () => {
   );
 });
 test("every pitch appears on exactly the correct frets for all roots and neck lengths", () => {
-  for (const frets of [12, 22, 24])
+  for (const frets of [14, 24])
     for (let root = 0; root < 12; root++) {
       const positions = getPositions(getNotes(root, "note", "major"), frets);
       const actual = new Set(
@@ -97,13 +97,30 @@ test("shared links restore keys and reject malformed settings", () => {
     quality: "minor",
     flats: true,
     mode: "scale",
-    frets: 22,
+    frets: 24,
   });
   assert.deepEqual(readSettings("?key=bad&mode=bad&frets=999"), {
     root: 7,
     quality: "major",
     flats: false,
     mode: "pentatonic",
-    frets: 24,
+    frets: 14,
   });
+});
+test("neck defaults to 14 frets and restores expanded and legacy links", () => {
+  for (const search of ["", "?frets=14", "?frets=12", "?frets=0", "?frets=bad"])
+    assert.equal(readSettings(search).frets, 14);
+  for (const search of ["?frets=24", "?frets=22"])
+    assert.equal(readSettings(search).frets, 24);
+});
+test("expanding adds upper frets without changing existing positions", () => {
+  const notes = getNotes(7, "pentatonic", "major");
+  const collapsed = getPositions(notes, 14);
+  const expanded = getPositions(notes, 24);
+  assert.deepEqual(
+    expanded.filter((position) => position.fret <= 14),
+    collapsed,
+  );
+  assert(expanded.some((position) => position.fret === 24));
+  assert(collapsed.every((position) => position.fret <= 14));
 });

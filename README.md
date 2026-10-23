@@ -18,7 +18,9 @@ npm run build
 ```
 
 - Standard tuning: E2, A2, D3, G3, B3, E4, with high E at the top.
-- 12, 22 or 24 frets, including open strings.
+- 14 frets by default, including open strings. Expand to 24 frets and collapse
+  back with one button; both views fill the same width, with narrower frets
+  and smaller note markers when expanded.
 - Sharp and flat key names, with diatonic scale spelling.
 - Note or interval labels. Root notes remain visually distinct.
 - Click a scale note to find it everywhere, or a fretboard marker for its string,

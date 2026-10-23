@@ -67,7 +67,7 @@ function Fretboard({ frets, positions, labels, selected, onSelect }) {
   const xFor = (fret) =>
     fret === 0 ? left - (width < 600 ? 15 : 26) : left + (fret - 0.5) * cell;
   return (
-    <div className="fretboard" ref={host}>
+    <div className="fretboard" id="fretboard" ref={host}>
       <svg
         viewBox={`0 35 ${width} 310`}
         role="group"
@@ -479,19 +479,36 @@ function App() {
               <span className="root-swatch" aria-hidden="true" />
               <h2 id="scale-title">{title}</h2>
             </div>
-            <div className="fret-select">
-              <label htmlFor="frets">Neck length</label>
-              <select
-                id="frets"
-                value={frets}
-                onChange={(event) =>
-                  update({ frets: Number(event.target.value) })
-                }
+            <div className="neck-length">
+              <span>{frets} frets</span>
+              <button
+                type="button"
+                className="neck-toggle"
+                aria-expanded={frets === 24}
+                aria-controls="fretboard"
+                onClick={() => update({ frets: frets === 24 ? 14 : 24 })}
               >
-                <option value="12">12 frets</option>
-                <option value="22">22 frets</option>
-                <option value="24">24 frets</option>
-              </select>
+                {frets === 24 ? "Collapse to 14" : "Expand to 24"}
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d={
+                      frets === 24
+                        ? "M1 8h5m-3-3 3 3-3 3m12-3h-5m3-3-3 3 3 3"
+                        : "M6 8H1m3-3L1 8l3 3m6-3h5m-3-3 3 3-3 3"
+                    }
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
             </div>
           </div>
           <div
