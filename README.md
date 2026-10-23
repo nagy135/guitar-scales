@@ -23,12 +23,18 @@ npm run build
   and smaller note markers when expanded.
 - Sharp and flat key names, with diatonic scale spelling.
 - Note or interval labels. Root notes remain visually distinct.
-- Click a scale note to find it everywhere, or a fretboard marker for its string,
-  fret and octave. Markers also support Enter and Space.
+- Click a scale note to find it everywhere, or a fretboard marker to highlight
+  that position. Hover for its string, fret and octave. Markers also support
+  Enter and Space.
+- A YouTube backing track below the neck follows the selected key: all 12 major
+  and 12 minor keys, including equivalent sharp/flat spellings. Playback starts
+  on demand and loops; changing the key stops the old track. Each track credits
+  its creator and links to YouTube.
 - Type a key such as `Gm`, `F# major` or `B♭ minor` and press Enter.
 - The URL preserves the selected key, mode and neck length for sharing.
 - The entire neck fits the available width; note labels shrink on small screens.
 - No accounts, backend, analytics, or runtime API dependencies. Fonts are bundled.
+  Embedded backing tracks require access to YouTube; metadata is bundled locally.
 
 ## Production on nixpi
 

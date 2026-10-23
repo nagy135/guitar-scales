@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/manrope";
 import "./styles.css";
+import BackingTrack from "./BackingTrack.jsx";
 import {
   FLATS,
   SHARPS,
@@ -577,56 +578,7 @@ function App() {
             </div>
           </div>
         </section>
-        <aside
-          className={`note-inspector ${selected ? "has-selection" : ""}`}
-          aria-live="polite"
-        >
-          <div className="inspector-icon">
-            {selected ? (
-              <span>
-                {selected.name}
-                <sub>{selected.octave ?? ""}</sub>
-              </span>
-            ) : (
-              <svg
-                width="26"
-                height="26"
-                viewBox="0 0 26 26"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="13"
-                  cy="13"
-                  r="9"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                />
-                <circle cx="13" cy="13" r="3" fill="currentColor" />
-              </svg>
-            )}
-          </div>
-          <div className="inspector-copy">
-            <strong>
-              {selected
-                ? selected.fret !== undefined
-                  ? `String ${selected.string.number} (${selected.string.label}) · ${selected.fret === 0 ? "Open string" : `Fret ${selected.fret}`}`
-                  : `${selected.name} · ${selected.intervalName.toLowerCase()}`
-                : "A little context for every note."}
-            </strong>
-            <p>
-              {selected
-                ? selected.fret !== undefined
-                  ? `${selected.intervalName} in ${rootName}${mode === "note" ? "" : ` ${quality}`}. ${selected.isRoot ? "Every filled blue marker is this root in another octave." : "The filled blue markers show the root note."}`
-                  : `Every ${selected.name} is outlined on the neck. Select a position to see its string and octave.`
-                : "Select a note on the neck for its string, fret and octave. Select a scale note above to find it everywhere."}
-            </p>
-          </div>
-          <div className="position-total">
-            <strong>{positions.length}</strong>
-            <span>positions</span>
-          </div>
-        </aside>
+        <BackingTrack root={root} quality={quality} rootName={rootName} />
       </main>
       <footer>
         <span>
