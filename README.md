@@ -1,0 +1,50 @@
+# Guitar scales
+
+A full-page guitar fretboard built with Vite and React. Select a note, major or
+minor pentatonic scale, or full major/natural minor scale. Every position appears
+across a single neck, with filled blue markers for the root.
+
+**Live:** https://guitar.infiniter.tech
+
+## Development
+
+Requires Node.js 24 or later.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run build
+```
+
+- Standard tuning: E2, A2, D3, G3, B3, E4, with high E at the top.
+- 12, 22 or 24 frets, including open strings.
+- Sharp and flat key names, with diatonic scale spelling.
+- Note or interval labels. Root notes remain visually distinct.
+- Click a scale note to find it everywhere, or a fretboard marker for its string,
+  fret and octave. Markers also support Enter and Space.
+- Type a key such as `Gm`, `F# major` or `B♭ minor` and press Enter.
+- The URL preserves the selected key, mode and neck length for sharing.
+- The entire neck fits the available width; note labels shrink on small screens.
+- No accounts, backend, analytics, or runtime API dependencies. Fonts are bundled.
+
+## Production on nixpi
+
+The public GitHub repository is the source of truth. After committing to `main`:
+
+```sh
+npm run deploy
+```
+
+Deployment pushes `main`, pulls the published commit into
+`/home/infiniter/services/guitar-scales`, then installs, tests and builds **on
+nixpi**. The static build is copied into
+`/var/www/guitar/releases/<commit>-<timestamp>` and the `current` symlink is
+switched atomically. Previous releases remain available for rollback.
+
+Nginx serves `/var/www/guitar/current`; Vite is not a production server.
+The NixOS configuration in `nagy135/nix-server` declares the Nginx virtual host,
+ACME certificate, Websupport DNS record and release directory ownership. Rebuild
+with `nixos-rebuild switch --flake /etc/nixos#nixpi` after pulling infrastructure
+changes on nixpi. Start `websupport-ddns.service` to publish DNS, then retry
+`acme-order-renew-guitar.infiniter.tech.service` after DNS propagates if needed.
