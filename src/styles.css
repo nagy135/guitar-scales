@@ -534,6 +534,20 @@ h2 {
   color: var(--blue);
   text-underline-offset: 4px;
 }
+.tempo-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.tempo-control .segments {
+  flex: 1;
+}
+.tempo-control .segments button {
+  flex: 1;
+  padding: 9px 4px;
+  font-variant-numeric: tabular-nums;
+}
 .backing-player {
   aspect-ratio: 16 / 9;
   min-height: 200px;

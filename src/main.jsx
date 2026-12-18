@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/manrope";
 import "./styles.css";
+import Segments from "./Segments.jsx";
 import BackingTrack from "./BackingTrack.jsx";
 import {
   FLATS,
@@ -31,23 +32,6 @@ function FretIcon({ small = false }) {
       />
       <circle cx="18" cy="18" r="4.5" fill="white" />
     </svg>
-  );
-}
-function Segments({ label, values, value, onChange, disabled = false }) {
-  return (
-    <div className="segments" role="group" aria-label={label}>
-      {values.map(([id, text]) => (
-        <button
-          key={id}
-          type="button"
-          disabled={disabled}
-          aria-pressed={value === id}
-          onClick={() => onChange(id)}
-        >
-          {text}
-        </button>
-      ))}
-    </div>
   );
 }
 function Fretboard({ frets, positions, labels, selected, onSelect }) {
@@ -591,7 +575,12 @@ function App() {
             </div>
           </div>
         </section>
-        <BackingTrack root={root} quality={quality} rootName={rootName} />
+        <BackingTrack
+          key={`${root}-${quality}`}
+          root={root}
+          quality={quality}
+          rootName={rootName}
+        />
       </main>
       <footer>
         <span>
