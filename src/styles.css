@@ -399,6 +399,10 @@ h2 {
   fill: #697585;
   font-family: "Manrope Variable", sans-serif;
 }
+.fret-number.is-landmark {
+  fill: var(--ink);
+  font-weight: 800;
+}
 .string-name {
   fill: #46576d;
   font-size: 15px;

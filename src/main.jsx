@@ -118,9 +118,20 @@ function Fretboard({ frets, positions, labels, selected, onSelect }) {
         />
         {Array.from({ length: frets }, (_, i) => {
           const fret = i + 1,
-            x = xFor(fret);
+            x = xFor(fret),
+            isLandmark = [5, 7, 12].includes(fret);
           return (
             <g key={fret}>
+              {isLandmark && (
+                <rect
+                  x={left + i * cell + 1.5}
+                  y="55"
+                  width={Math.max(0, cell - 3)}
+                  height="250"
+                  fill="#754818"
+                  opacity=".12"
+                />
+              )}
               {[3, 5, 7, 9, 15, 17, 19, 21].includes(fret) && (
                 <circle
                   cx={x}
@@ -151,7 +162,9 @@ function Fretboard({ frets, positions, labels, selected, onSelect }) {
               <text
                 x={x}
                 y="333"
-                className="fret-number"
+                className={
+                  isLandmark ? "fret-number is-landmark" : "fret-number"
+                }
                 fontSize={Math.min(12, cell * 0.5)}
                 textAnchor="middle"
               >
